@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>All Courses</h1>
+  <% if(currentUser) { %>
+    <a href="/course/new" class="btn-primary">+ Add Course</a>
+  <% } %>
+</div>
+
+<div class="courses-grid">
+  <% for(let course of courses) { %>
+    <div class="course-card">
+      <img src="<%= course.image %>" alt="<%= course.courseName %>">
+      <div class="card-body">
+        <h3><%= course.courseName %></h3>
+        <p class="price">₹<%= course.price %></p>
+        <p class="duration">Duration: <%= course.duration %></p>
+        <p class="start-date">Starts: <%= new Date(course.courseStartDate).toDateString() %></p>
+        <a href="/courses/<%= course._id %>" class="btn-secondary">View Details</a>
+      </div>
+    </div>
+  <% } %>
+  <% if(courses.length === 0) { %>
+    <p class="empty-msg">No courses found. Be the first to add one!</p>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

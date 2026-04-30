@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<div class="show-wrapper">
+  <img src="<%= course.image %>" alt="<%= course.courseName %>" class="show-img">
+  <div class="show-details">
+    <h2><%= course.courseName %></h2>
+    <p><strong>Price:</strong> ₹<%= course.price %></p>
+    <p><strong>Duration:</strong> <%= course.duration %></p>
+    <p><strong>Starts On:</strong> <%= new Date(course.courseStartDate).toDateString() %></p>
+
+    <% if(currentUser) { %>
+      <div class="action-btns">
+        <a href="/courses/<%= course._id %>/edit" class="btn-primary">Edit</a>
+        <form action="/courses/<%= course._id %>/delete?_method=DELETE" method="POST">
+          <button type="submit" class="btn-danger" onclick="return confirm('sure you want to delete?')">Delete</button>
+        </form>
+      </div>
+    <% } %>
+
+    <a href="/courses" class="btn-link">Back to all courses</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
